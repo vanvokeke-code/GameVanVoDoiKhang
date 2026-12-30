@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GIA TỘC ĐẠI CHIẾN - GIA ĐÌNH VIỆT</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIGZpbGw9IiM4ZjFmMWEiLz4KPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTBhODQ2Ij48Y2lyY2xlIGN4PSIyNTYiIGN5PSIyNTYiIHI9IjIwMCIgc3Ryb2tlLXdpZHRoPSIxMCIvPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMTcyIiBzdHJva2Utd2lkdGg9IjIyIiBzdHJva2UtZGFzaGFycmF5PSI2IDIxIi8+PC9nPgo8Y2lyY2xlIGN4PSIyNTYiIGN5PSIyNTYiIHI9IjE1MCIgZmlsbD0iIzEwMTcxNSIvPgo8cGF0aCBkPSJNMjMyIDE5MEMxOTAgMTY1IDE2MCAyMTUgOTYgMTc2QzEzNSAyMzUgMTg1IDIyMCAyMjggMjE0WiIgZmlsbD0iI2M4M2UzMyIvPgo8ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmMmVjZTEiIHN0cm9rZS13aWR0aD0iMjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CjxwYXRoIGQ9Ik0yNDMgMTk4TDIzMiAyODZMMjE0IDM0MEwyMTYgMzkyIi8+PHBhdGggZD0iTTIzMiAyODZMMzA2IDI2MkwzOTIgMjE2Ii8+CjxwYXRoIGQ9Ik0yNDMgMjA4TDE5NiAyNTBMMTY0IDIzOCIvPjxwYXRoIGQ9Ik0yNDMgMjA4TDMwMCAyMTBMMzM4IDE2OCIvPjwvZz4KPGNpcmNsZSBjeD0iMjU4IiBjeT0iMTYyIiByPSIzMiIgZmlsbD0iI2YyZWNlMSIvPgo8cGF0aCBkPSJNMjI5IDE1MUwyOTAgMTU0IiBzdHJva2U9IiNlMGE4NDYiIHN0cm9rZS13aWR0aD0iMTIiLz4KPC9zdmc+">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#101715">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gia Tộc">
+<style>
+:root{
+  --bg:#101715;--fg:#f2ece1;--card:#1a2521;--gold:#e0a846;--red:#c83e33;--jade:#2ec4b6;
+  box-sizing:border-box;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:radial-gradient(circle at 50% 0%,#233630,var(--bg) 72%);
+  color:var(--fg);font:14.5px/1.5 "Segoe UI",system-ui,sans-serif;
+}
+main{max-width:980px;margin:auto;padding:12px}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font:700 26px Georgia,"Times New Roman",serif;margin:0;color:var(--gold);letter-spacing:.4px}
+.sub{font-size:13px;opacity:.82}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+button{
+  font:inherit;color:var(--fg);background:var(--card);border:1px solid #4d625b;
+  border-radius:6px;padding:7px 12px;cursor:pointer;touch-action:none;user-select:none;
+  transition:transform .08s,border-color .15s,background .15s;
+}
+button:hover{border-color:var(--gold)}
+button:active{transform:scale(.96)}
+button[aria-pressed=true]{background:var(--red);border-color:var(--gold);color:#fff;font-weight:600}
+canvas{
+  width:100%;display:block;border:2px solid var(--gold);border-radius:8px;
+  box-shadow:0 14px 36px rgba(0,0,0,.5);background:#16221e;
+}
+.panel{
+  background:rgba(26,37,33,.88);border:1px solid #3c5049;border-radius:8px;
+  padding:10px 14px;margin-top:10px;font-size:13px;
+}
+.combo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin-top:6px}
+.combo-card{background:#121b18;border-left:3px solid var(--gold);padding:6px 10px;border-radius:4px}
+kbd{background:#283832;border:1px solid #5f756d;border-radius:4px;padding:1px 6px;font-size:12px}
+.logo{width:36px;height:36px;border-radius:9px;vertical-align:-7px;margin-right:8px}
+#pad{justify-content:center}
+.dpad,.acts{display:contents}
+#full,.xoay,#joy{display:none}
+@media (pointer:coarse){
+  body{overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+  main{padding:6px max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+  h1{font-size:19px}
+  header .sub,kbd.k{display:none}
+  #phai{flex-wrap:nowrap;overflow-x:auto;margin:4px 0;scrollbar-width:none}
+  #phai button{flex:none;touch-action:pan-x;font-size:12px;padding:6px 10px}
+  #pad{display:grid;grid-template-columns:auto auto;justify-content:space-between;align-items:end;gap:10px}
+  button.giu{background:var(--red);transform:scale(.94)}
+  #moi,#full{grid-row:2;font-size:12px}
+  #moi{grid-column:1}
+  #full.co{display:block;grid-column:2}
+}
+@media (pointer:coarse) and (orientation:portrait){.xoay{display:block;text-align:center;font-size:12px;opacity:.75;margin:4px 0}}
+@media (pointer:coarse) and (orientation:landscape){
+  header,.panel{display:none}
+  canvas{width:min(100%,calc((100dvh - 56px) * 920 / 450));margin:auto}
+  #pad{display:block;margin:0}
+  #moi,#full.co{position:fixed;bottom:6px;left:50%;transform:translateX(-105%);z-index:2;opacity:.7}
+  #full.co{transform:translateX(5%)}
+}
+/* ĐIỀU KHIỂN CẢM ỨNG kiểu MOBA: chơi ngang, cần nổi bên trái, cụm chiêu bên phải */
+#vung,#menu,#thoai{display:none}
+@media (pointer:coarse){
+  :root{--u:min(1px,.27vmin)}
+  body{overflow:hidden;background:#0a100e;touch-action:none}
+  main{max-width:none;margin:0;padding:0;height:100dvh;display:flex;align-items:center;justify-content:center}
+  header,.panel,.xoay,.dpad,main>#phai{display:none}
+  canvas{width:min(100vw,calc(100dvh * 920 / 450));margin:0;border:0;border-radius:0;box-shadow:none}
+  #pad{display:block;position:static;margin:0}
+  #vung{display:block;position:fixed;left:0;bottom:0;width:42vw;height:72dvh;z-index:2;touch-action:none}
+  #joy{display:block;position:fixed;z-index:3;pointer-events:none;
+    left:calc(max(26px,env(safe-area-inset-left)) + 66*var(--u));top:calc(100dvh - 90*var(--u));
+    width:calc(132*var(--u));height:calc(132*var(--u));margin:calc(-66*var(--u)) 0 0 calc(-66*var(--u));
+    border-radius:50%;background:rgba(16,23,21,.38);border:2px solid rgba(224,168,70,.7)}
+  #joy i{position:absolute;left:28%;top:28%;width:44%;height:44%;border-radius:50%;
+    background:rgba(242,236,225,.72);box-shadow:0 2px 10px rgba(0,0,0,.5)}
+  #joy span{position:absolute;font-size:11px;opacity:.6;transform:translate(-50%,-50%)}
+  .acts{display:block;position:fixed;z-index:3;pointer-events:none;
+    right:max(14px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));
+    width:calc(282*var(--u));height:calc(236*var(--u))}
+  .acts button{--x:0;--y:0;--d:70;position:absolute;pointer-events:auto;padding:0;border-radius:50%;
+    right:calc((var(--x) - var(--d) / 2) * var(--u));bottom:calc((var(--y) - var(--d) / 2) * var(--u));
+    width:calc(var(--d) * var(--u));height:calc(var(--d) * var(--u));
+    font-size:calc(13*var(--u));line-height:1.15;font-weight:700;background:rgba(20,30,27,.66);border:2px solid #9bb0a9;
+    transition:transform .07s,box-shadow .12s,background .12s}
+  .acts button::before{content:"";position:absolute;inset:-6px;border-radius:50%} /* vùng chạm rộng hơn nút */
+  .acts [data-k=KeyZ]{--x:48;--y:48;--d:96;font-size:calc(19*var(--u));background:rgba(143,31,26,.78);border-color:var(--gold)}
+  .acts [data-k=KeyX]{--x:174;--y:44;--d:70;font-size:calc(15*var(--u))}
+  .acts [data-k=KeyV]{--x:137;--y:137;--d:78;font-size:calc(15*var(--u));border-color:var(--jade)}
+  .acts [data-k=KeyC]{--x:48;--y:174;--d:76;font-size:calc(14*var(--u));border-color:var(--gold);color:var(--gold)}
+  .acts [data-k=KeyB]{--x:126;--y:209;--d:54;font-size:calc(11*var(--u));border-color:#c77dff}
+  .acts [data-k=ShiftLeft]{--x:252;--y:32;--d:54}
+  .acts [data-k=ArrowUp]{--x:245;--y:95;--d:54}
+  .acts button.giu{transform:scale(.88);box-shadow:0 0 0 5px rgba(224,168,70,.45),0 0 20px var(--gold)}
+  .acts button.san{animation:san .6s ease-out 2}
+  @keyframes san{from{box-shadow:0 0 0 0 rgba(46,196,182,.95)}to{box-shadow:0 0 0 16px rgba(46,196,182,0)}}
+  .acts button.giu{background:var(--red);color:#fff}
+  .acts button[data-cd]::after{content:attr(data-cd);position:absolute;inset:-2px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;color:#fff;font-size:calc(19*var(--u));
+    background:conic-gradient(rgba(0,0,0,.82) var(--p),rgba(0,0,0,.35) 0)}
+  .acts .phu{display:block}
+  #nutMenu{display:block;margin:0;position:fixed;z-index:4;left:50%;bottom:max(6px,env(safe-area-inset-bottom));
+    transform:translateX(-50%);font-size:12px;padding:5px 16px;border-radius:16px;opacity:.75}
+  #menu #moi,#menu #full{position:static;transform:none;opacity:1;font-size:13px}
+}
+.acts .phu{display:none}
+@media (pointer:coarse){.acts .phu{display:block}}
+@media (pointer:coarse){
+  :root{--W:100vw;--H:100dvh;--sl:env(safe-area-inset-left);--sr:env(safe-area-inset-right);--sb:env(safe-area-inset-bottom)}
+  main{height:var(--H)}
+  canvas{width:min(var(--W),calc(var(--H) * 920 / 450))}
+  #vung{width:calc(var(--W) * .42);height:calc(var(--H) * .72)}
+  #joy{left:calc(max(26px,var(--sl)) + 66*var(--u));top:calc(var(--H) - 90*var(--u))}
+  .acts{right:max(14px,var(--sr));bottom:max(12px,var(--sb))}
+  #nutMenu{bottom:max(6px,var(--sb))}
+}
+html.xoaydoc{--W:100dvh;--H:100vw;--sl:env(safe-area-inset-top);--sr:env(safe-area-inset-bottom);--sb:env(safe-area-inset-left);overflow:hidden}
+html.xoaydoc body{position:fixed;left:0;top:0;width:var(--W);height:var(--H);
+  transform-origin:0 0;transform:translateX(100vw) rotate(90deg)}
+#nutMenu{display:block;margin:8px auto}
+#menu.mo,#thoai.mo{display:flex;position:fixed;inset:0;z-index:6;flex-direction:column;align-items:center;gap:8px;
+  padding:12px max(14px,env(safe-area-inset-left));background:rgba(8,14,12,.96);overflow:auto;touch-action:pan-x pan-y;overscroll-behavior:contain}
+#thoai.mo{justify-content:center;text-align:center;z-index:7}
+#thoai p{white-space:pre-line;max-width:560px;font-size:16px}
+#than{width:100%;max-width:780px;text-align:center;font-size:13px}
+#than h3{margin:8px 0 2px;color:var(--gold);font-size:14px}
+#than p{margin:4px 0}
+#menu .row{justify-content:center;margin:4px 0}
+#menu button,#thoai button{touch-action:manipulation;font-size:13px;padding:7px 11px}
+#menu .the{white-space:pre-line;text-align:left;width:190px;font-size:12px}
+</style>
+</head>
+<body>
+<div id="vung"></div>
+<button id="nutMenu">☰ Menu</button>
+<div id="menu" role="dialog" aria-label="Menu">
+  <strong style="color:var(--gold);text-align:center">GIA TỘC ĐẠI CHIẾN - GIA ĐÌNH VIỆT</strong>
+  <div class="row" id="tabs"><button data-tab="choi">Chơi</button><button data-tab="vosi">Võ sĩ</button><button data-tab="hoso">Hồ sơ</button><button data-tab="cach">Cách chơi</button></div>
+  <div id="than"></div>
+  <div class="row" id="duoi"><button id="tiep">▶ Tiếp tục</button><button id="tieng"></button></div>
+</div>
+<div id="thoai"><p></p><button>Vào trận</button></div>
+<main>
+  <header>
+    <h1><img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIGZpbGw9IiM4ZjFmMWEiLz4KPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTBhODQ2Ij48Y2lyY2xlIGN4PSIyNTYiIGN5PSIyNTYiIHI9IjIwMCIgc3Ryb2tlLXdpZHRoPSIxMCIvPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMTcyIiBzdHJva2Utd2lkdGg9IjIyIiBzdHJva2UtZGFzaGFycmF5PSI2IDIxIi8+PC9nPgo8Y2lyY2xlIGN4PSIyNTYiIGN5PSIyNTYiIHI9IjE1MCIgZmlsbD0iIzEwMTcxNSIvPgo8cGF0aCBkPSJNMjMyIDE5MEMxOTAgMTY1IDE2MCAyMTUgOTYgMTc2QzEzNSAyMzUgMTg1IDIyMCAyMjggMjE0WiIgZmlsbD0iI2M4M2UzMyIvPgo8ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmMmVjZTEiIHN0cm9rZS13aWR0aD0iMjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CjxwYXRoIGQ9Ik0yNDMgMTk4TDIzMiAyODZMMjE0IDM0MEwyMTYgMzkyIi8+PHBhdGggZD0iTTIzMiAyODZMMzA2IDI2MkwzOTIgMjE2Ii8+CjxwYXRoIGQ9Ik0yNDMgMjA4TDE5NiAyNTBMMTY0IDIzOCIvPjxwYXRoIGQ9Ik0yNDMgMjA4TDMwMCAyMTBMMzM4IDE2OCIvPjwvZz4KPGNpcmNsZSBjeD0iMjU4IiBjeT0iMTYyIiByPSIzMiIgZmlsbD0iI2YyZWNlMSIvPgo8cGF0aCBkPSJNMjI5IDE1MUwyOTAgMTU0IiBzdHJva2U9IiNlMGE4NDYiIHN0cm9rZS13aWR0aD0iMTIiLz4KPC9zdmc+" alt="">GIA TỘC ĐẠI CHIẾN - GIA ĐÌNH VIỆT</h1>
+    <div class="sub">Chạm 2 Set · Leo đài Dễ → Khó · Chuyển động 3 pha mượt kiểu Stickman</div>
+  </header>
+
+  <div class="row" id="phai" aria-label="Chọn nhân vật"></div>
+  <canvas id="c" width="920" height="450"></canvas>
+
+  <p class="xoay">Xoay ngang điện thoại để màn đấu to hơn</p>
+  <div class="row" id="pad">
+    <div id="joy" role="group" aria-label="Cần di chuyển">
+      <span style="left:50%;top:12%">▲</span><span style="left:50%;top:88%">▼</span>
+      <span style="left:12%;top:50%">◀</span><span style="left:88%;top:50%">▶</span><i></i>
+    </div>
+    <div class="dpad">
+      <button data-k="ArrowLeft" aria-label="Lùi">◀ <kbd class="k">A/←</kbd></button>
+      <button data-k="ArrowRight" aria-label="Tiến">▶ <kbd class="k">D/→</kbd></button>
+      <button data-k="ArrowUp" aria-label="Nhảy">▲ <kbd class="k">W/↑</kbd></button>
+      <button data-k="ArrowDown" aria-label="Thủ hoặc ngồi">▼ <kbd class="k">S/↓</kbd></button>
+    </div>
+    <div class="acts">
+      <button data-k="KeyZ" aria-label="Quyền hoặc kiếm">Quyền <kbd class="k">Z</kbd></button>
+      <button data-k="KeyX" aria-label="Cước hoặc quét">Cước <kbd class="k">X</kbd></button>
+      <button data-k="KeyC" aria-label="Tuyệt chiêu">Tuyệt chiêu <kbd class="k">C</kbd></button>
+      <button data-k="KeyV" aria-label="Kỹ năng riêng">Kỹ năng <kbd class="k">V</kbd></button>
+      <button class="phu" data-k="ArrowUp" aria-label="Nhảy">Nhảy</button>
+      <button data-k="KeyB" aria-label="Thức tỉnh">Thức tỉnh <kbd class="k">B</kbd></button>
+      <button data-k="ShiftLeft" aria-label="Lướt">Lướt <kbd class="k">Shift</kbd></button>
+    </div>
+    <button id="moi">Đấu lại từ đầu</button>
+    <button id="full">Toàn màn hình</button>
+  </div>
+
+  <div class="panel">
+    <strong>Bí kíp liên chiêu &amp; thể thức thi đấu:</strong>
+    <div class="combo-grid">
+      <div class="combo-card"><b>Thủ đứng:</b> giữ lùi khi địch ra đòn. <b>Thủ ngồi:</b> giữ <kbd>↓</kbd>. Đòn quét phải ngồi, đòn nhảy phải đứng.</div>
+      <div class="combo-card"><b>Perfect:</b> thủ đúng lúc đòn sắp trúng. <b>Phá combo:</b> bị đánh 3 đòn, bấm Lướt (50 nội lực).</div>
+      <div class="combo-card"><b>Né:</b> giữ lùi + Lướt.</div>
+      <div class="combo-card"><b>Kỹ năng riêng:</b> nút <kbd>V</kbd>, hồi 12 giây. Mỗi nhân vật một kiểu.</div>
+      <div class="combo-card"><b>Liên Hoa Song Chưởng:</b> <kbd>Z</kbd> → <kbd>Z</kbd> → <kbd>Z</kbd>.</div>
+      <div class="combo-card"><b>Toàn Phong Cước:</b> <kbd>Z</kbd> → <kbd>X</kbd> → <kbd>X</kbd> (khi đòn trúng).</div>
+      <div class="combo-card"><b>Tảo Đường Thoái:</b> giữ <kbd>↓</kbd> + <kbd>X</kbd>.</div>
+      <div class="combo-card"><b>Xung Quyền / Đại Bàng:</b> giữ tiến + <kbd>Z</kbd> / nhảy rồi <kbd>Z</kbd>.</div>
+      <div class="combo-card"><b>Thể thức:</b> Đấu <b>2 Set thắng</b> (chạm 2 điểm tròn) để hạ đối thủ &amp; lên ải mới.</div>
+      <div class="combo-card"><b>Tam Liên Kích:</b> <kbd>Z</kbd> → <kbd>Z</kbd> → <kbd>X</kbd> (chuỗi nhanh, quét ngã cuối đòn).</div>
+      <div class="combo-card"><b>Hất Bổng &amp; Xuyên Vân:</b> <kbd>↓</kbd>+<kbd>↑</kbd>+<kbd>Z</kbd> / <kbd>↓</kbd>+<kbd>→</kbd>+<kbd>X</kbd>.</div>
+      <div class="combo-card"><b>Cấp độ đối thủ:</b> Ải 1 <i>Nhập Môn</i> → Ải 2 <i>Tinh Anh</i> → Ải 3 <i>Cao Thủ</i> → Ải 4 <i>Tông Sư</i>.</div>
+    </div>
+  </div>
+</main>
+
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/combat.js"></script>
+<script src="js/defense.js"></script>
+<script src="js/special.js"></script>
+<script src="js/states.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/arenas.js"></script>
+<script src="js/anim.js"></script>
+<script src="js/movement.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/progress.js"></script>
+<script src="js/modes.js"></script>
+<script src="js/match.js"></script>
+<script src="js/render.js"></script>
+<script src="js/dang.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/hoanthien.js"></script>
+<script src="js/input.js"></script>
+<script src="js/menu.js"></script>
+<script src="js/vendor/qrcode.js"></script>
+<script src="js/net/config.js"></script>
+<script src="js/net/adapter.js"></script>
+<script src="js/net/sync.js"></script>
+<script src="js/net/center.js"></script>
+</body>
+</html>
